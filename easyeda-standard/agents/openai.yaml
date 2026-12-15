@@ -1,0 +1,4 @@
+interface:
+  display_name: "EasyEDA Standard"
+  short_description: "Edit and verify multi-sheet EasyEDA Standard schematics"
+  default_prompt: "Use $easyeda-standard to check the current schematic, preserve the native frame, and verify the saved pages."
