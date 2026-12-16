@@ -1,9 +1,28 @@
 # EasyEDA Standard Skill
 
-适用于嘉立创 EDA 标准版原理图工作的可复用 AI 技能。记录真实的多页工程操作、扩展自动 ID、元件放置、原图框保护、网络标签与回读验收。支持中文任务。无需访问作者的工程。
+让 Codex 在嘉立创 EDA 标准版中建工程、分页画图并核对导出文件。适用于中文版标准版 6.5.61 和 [EasyEDA Standard MCP 0.3.0](https://github.com/denjhang/easyeda-standard-mcp/releases/tag/v0.3.0)。
 
-从 [Releases](https://github.com/denjhang/easyeda-standard-skill/releases) 下载带版本号的 ZIP。将其中的 `easyeda-standard` 文件夹放入 Codex 的 `~/.codex/skills/`，然后在新会话中调用 `$easyeda-standard`。其他 AI 可直接阅读 [SKILL.md](easyeda-standard/SKILL.md)，并保留相对目录。技能本身不能授权访问电脑或网站。
+[下载安装包](https://github.com/denjhang/easyeda-standard-skill/releases/latest) · [实测操作指南](easyeda-standard/references/workflow.md) · [技能入口](easyeda-standard/SKILL.md)
 
-例如，要求 AI “使用 $easyeda-standard 检查当前工程，保留原生图框，按模块拆页，保存后核对网络”。有 [EasyEDA Standard MCP](https://github.com/denjhang/easyeda-standard-mcp) 时可配合使用。只读文件检查只需 Python 3.10 或更高版本。
+## 安装和使用
 
-发布包包含技能入口、界面元数据、操作参考及离线检查脚本。MIT 许可见 [LICENSE](LICENSE)。
+1. 从 GitHub Release 下载带版本号的 ZIP，将其中的 `easyeda-standard` 文件夹放到 `~/.codex/skills/` 下。升级前保留自己修改过的文件。
+2. 在项目自己的 Codex 会话中打开内置浏览器，登录标准版。要用自动绘图时，另外配置配套的 `lceda_std` MCP。已经安装并配对 0.3.0 的用户无需重新加载扩展。
+3. 用下面的指令开始。其他 AI 可直接读取技能入口和相对目录中的操作指南。
+
+> 使用 $easyeda-standard，在当前对话的内置浏览器查重一次并新建标准版工程。按功能分页，保留原生图框，用 MCP 放件、连线、保存并重开核验，最后导出 JSON、PDF 和 Protel 网表。
+
+## 工具分工
+
+| 步骤 | 使用方式 |
+| --- | --- |
+| 查重、新建、临时页首次保存 | 当前对话的内置浏览器。工程树只读一次，临时页按 Ctrl+S |
+| 放件、接线、批量改图、排序、保存、导出 | 确认本会话的活动页和桥连接后使用 MCP |
+| 检查本机服务及页面绑定 | Node.js 22 或更高版本运行 [preflight.mjs](easyeda-standard/scripts/preflight.mjs) |
+| 离线检查标准版 JSON 结构 | Python 3.10 或更高版本运行 [check_sheets.py](easyeda-standard/scripts/check_sheets.py) |
+
+浏览器建工程无需先预约 MCP。桥 0.3.0 一次只连接一个编辑器。预检脚本提供协作检查，不能鉴别浏览器所属的 Codex 会话，也不支持并行控制多个编辑器。不要跨会话接管或重启服务抢占连接。
+
+本版在两页测试工程上验证了创建、绘图、保存、重开和三种导出。其他功能的验证范围见[指南第 9 节](easyeda-standard/references/workflow.md)。安装包不包含配对材料、在线工程或用户的全局配置。
+
+[MIT License](LICENSE)

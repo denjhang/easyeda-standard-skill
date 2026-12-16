@@ -1,4 +1,6 @@
 interface:
-  display_name: "EasyEDA Standard"
-  short_description: "Edit and verify multi-sheet EasyEDA Standard schematics"
-  default_prompt: "Use $easyeda-standard to check the current schematic, preserve the native frame, and verify the saved pages."
+  display_name: "嘉立创 EDA 标准版"
+  short_description: "本会话浏览器建工程，MCP 分页绘图、保存和核对网表"
+  default_prompt: "使用 $easyeda-standard，先读实测指南。本对话独立打开标准版，查重一次，浏览器建工程，MCP 批量画图并核验。不要搜教程、抢占其他会话或模拟系统鼠标。"
+policy:
+  allow_implicit_invocation: true
