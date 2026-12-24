@@ -1,6 +1,6 @@
 interface:
   display_name: "嘉立创 EDA 标准版"
-  short_description: "本会话浏览器建工程，MCP 分页绘图、保存和核对网表"
-  default_prompt: "使用 $easyeda-standard，先读实测指南。本对话独立打开标准版，查重一次，浏览器建工程，MCP 批量画图并核验。不要搜教程、抢占其他会话或模拟系统鼠标。"
+  short_description: "立创标准版分区绘图、复用原件、逐脚查线与版本验收"
+  default_prompt: "使用 $easyeda-standard，先读设计规则与实测指南。核对实装版本，按数字或模拟分区绘图。在线任务用本会话浏览器和已核实的 MCP，改版核对实际接线差异。"
 policy:
   allow_implicit_invocation: true

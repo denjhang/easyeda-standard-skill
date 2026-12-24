@@ -10,7 +10,7 @@
 2. 在项目自己的 Codex 会话中打开内置浏览器，登录标准版。要用自动绘图时，另外配置配套的 `lceda_std` MCP。已经安装并配对 0.3.0 的用户无需重新加载扩展。
 3. 用下面的指令开始。其他 AI 可直接读取技能入口和相对目录中的操作指南。
 
-> 使用 $easyeda-standard，在当前对话的内置浏览器查重一次并新建标准版工程。按功能分页，保留原生图框，用 MCP 放件、连线、保存并重开核验，最后导出 JSON、PDF 和 Protel 网表。
+> 使用 $easyeda-standard，在当前对话的内置浏览器查重一次并新建标准版工程。按功能分页，保留原生图框，用 MCP 放件、连线、保存并重开核验，最后导出 JSON 和 Protel 网表。
 
 ## 工具分工
 
@@ -20,6 +20,9 @@
 | 放件、接线、批量改图、排序、保存、导出 | 确认本会话的活动页和桥连接后使用 MCP |
 | 检查本机服务及页面绑定 | Node.js 22 或更高版本运行 [preflight.mjs](easyeda-standard/scripts/preflight.mjs) |
 | 离线检查标准版 JSON 结构 | Python 3.10 或更高版本运行 [check_sheets.py](easyeda-standard/scripts/check_sheets.py) |
+| 对比两版原生 Protel 网表 | 运行 [compare_protel.py](easyeda-standard/scripts/compare_protel.py)，区分网名变化和端点变化 |
+
+[绘图风格和设计规则](easyeda-standard/references/design-rules.md)分别说明 TTL、模拟与混合图的处理。[改版与验收](easyeda-standard/references/revisions.md)说明如何定位实装版、检查分支和空脚、按物理脚交接改线。当前页查线工具按服务实际清单使用。
 
 浏览器建工程无需先预约 MCP。桥 0.3.0 一次只连接一个编辑器。预检脚本提供协作检查，不能鉴别浏览器所属的 Codex 会话，也不支持并行控制多个编辑器。不要跨会话接管或重启服务抢占连接。
 
