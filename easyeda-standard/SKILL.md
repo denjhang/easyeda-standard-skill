@@ -5,6 +5,10 @@ description: 在嘉立创 EDA 标准版、立创 EDA、LCEDA 或 EasyEDA Standar
 
 # 嘉立创 EDA 标准版
 
+**使用快捷键前查[标准版快捷键表](references/shortcuts.md)**，按“所有”和当前文档类型匹配。需要逐项查询时读 [shortcuts.json](references/shortcuts.json)。用户已打开“快捷键设置”时直接以窗口里的绑定为准，不联网查键位，不点恢复默认或保存修改。
+
+在原理图中，`Alt+U` 更新 PCB，`Alt+P` 转到 PCB。仅在用户要求生成 PCB 且确认目标工程后，才在“工程下无PCB，是否创建一个？”中选择“是”。快捷键未响应时先核对当前文档、焦点和弹窗，再用“设计 → 更新PCB”，避免重复建板。
+
 **先读[设计规则与适用范围](references/design-rules.md)，按功能区区分纯数字 TTL 与模拟画法。** 纯数字逐脚端口，模拟局部直连。混合图分别执行。
 
 改版先找最后实际接线的版本，保留已验证的位号、脚位、网络名和布局。原工程、候选版和实装进度分开记录。前台展示、分阶段施工和网表比对见[改版与验收](references/revisions.md)。

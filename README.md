@@ -6,6 +6,8 @@
 
 ## 安装和使用
 
+[快捷键速查](easyeda-standard/references/shortcuts.md)收录标准版 6.5.61 设置窗口的 120 条记录，含通用、原理图和 PCB 三类。[离线筛选表](easyeda-standard/references/shortcuts.html)下载后可按键位和功能搜索。
+
 1. 从 GitHub Release 下载带版本号的 ZIP，将其中的 `easyeda-standard` 文件夹放到 `~/.codex/skills/` 下。升级前保留自己修改过的文件。
 2. 在项目自己的 Codex 会话中打开内置浏览器，登录标准版。要用自动绘图时，另外配置配套的 `lceda_std` MCP。已经安装并配对 0.3.0 的用户无需重新加载扩展。
 3. 用下面的指令开始。其他 AI 可直接读取技能入口和相对目录中的操作指南。
