@@ -1,6 +1,6 @@
 interface:
   display_name: "嘉立创 EDA 标准版"
   short_description: "立创标准版原理图、PCB 布局布线、引脚丝印与 DRC 验收"
-  default_prompt: "使用 $easyeda-standard，核实当前会话的工程和 MCP。原理图按功能分区绘制。PCB 先读转换结果，核对封装和物理脚，预览布局、布线或丝印，写入后回读并检查 DRC。"
+  default_prompt: "使用 $easyeda-standard，核实当前工程和 MCP，按文档类型查快捷键。原理图按功能分区，保留标准件默认值。PCB 先回读用户调整，核对旧板与物理脚，比较飞线后定布局，再按要求布线、核对丝印、回读并检查 DRC。"
 policy:
   allow_implicit_invocation: true

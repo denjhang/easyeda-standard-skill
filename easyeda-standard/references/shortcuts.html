@@ -121,4 +121,28 @@
 <tr><td>117</td><td>PCB</td><td><kbd>Shift+Tab</kbd></td><td>当选中元素时显示相对偏移量对话框</td></tr>
 <tr><td>118</td><td>PCB</td><td><kbd>Ctrl+Shift+Alt+D</kbd></td><td>打开封装自定义数据对话框</td></tr>
 <tr><td>119</td><td>PCB</td><td><kbd>Ctrl+Shift+Alt+F</kbd></td><td>检查系统相似封装</td></tr></tbody></table>
-<script>const el=s=>document.querySelector(s),q=el('input'),sc=el('select');function filter(){let n=0;const s=q.value.toLowerCase().trim();for(const r of el('tbody').rows){r.hidden=!!((sc.value&&r.cells[1].textContent!==sc.value)||!r.textContent.toLowerCase().includes(s));if(!r.hidden)n++}el('span').textContent=n+' / 120'}q.oninput=filter;sc.onchange=filter;</script></html>
+<script>
+const el=s=>document.querySelector(s),q=el('input'),sc=el('select')
+const rows=Array.from(el('tbody').rows)
+q.placeholder='完整按键、功能或 #编号'
+for(const option of sc.options)if(['原理图','PCB'].includes(option.value)){
+  const type=option.value
+  option.value=type
+  option.textContent=type+'（含通用）'
+}
+function filter(){
+  const s=q.value.toLowerCase().trim(),scope=sc.value
+  const key=rows.some(r=>r.cells[2].textContent.toLowerCase()===s)
+  let n=0
+  for(const r of rows){
+    const [id,doc,k,f]=Array.from(r.cells,c=>c.textContent)
+    const inScope=!scope||doc==='所有'||scope===doc
+    const match=s.startsWith('#')?'#'+id===s:key?k.toLowerCase()===s:f.toLowerCase().includes(s)
+    r.hidden=!(inScope&&match)
+    if(!r.hidden)n++
+  }
+  el('span').textContent=n+' / '+rows.length
+}
+q.oninput=filter
+sc.onchange=filter
+</script></html>
