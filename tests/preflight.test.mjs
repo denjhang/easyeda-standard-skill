@@ -18,12 +18,14 @@ test('bind only the observed page and isolate owners across reconnects', t => {
     const {id,method,params} = JSON.parse(body)
     const time = Number(process.env.MOCK_CONNECTION)
     let result
-    if (method==='tools/list') result={tools:[{name:'lceda_open_schematic'}]}
+    if (method==='tools/list') result={tools:[{name:'lceda_open_schematic'},{name:'lceda_document_state'}]}
     else {
       if(method!=='tools/call') throw Error('Unexpected method')
       let value
       if(params.name==='lceda_hot_status') value={pid:8,editor:time?'connected':'awaiting-editor',connectedAt:time||null}
-      else if(params.name==='lceda_open_schematic') {
+      else if(params.name==='lceda_document_state') {
+        value={target:{type:'3',tabId:'c'.repeat(32),uuid:null,id:'c'.repeat(32),session:'test'},revision:'1'.repeat(64)}
+      } else if(params.name==='lceda_open_schematic') {
         const active='a'.repeat(32), opened=active===params.arguments.uuid
         value={active,opened,navigationRequired:!opened}
       } else throw Error('Unexpected tool')
@@ -51,6 +53,10 @@ test('bind only the observed page and isolate owners across reconnects', t => {
   run('B',14,bind)
   run('B',14,['--release'])
   run('B',14,['--check'],1)
+  run('A',15,['--bind-pcb','b'.repeat(32)],1)
+  assert.match(run('A',15,['--bind-pcb','c'.repeat(32)]),/"documentType": "3"/)
+  run('B',15,['--bind-pcb','c'.repeat(32)],1)
+  run('A',15,['--release'])
   run('A',13,['--release'])
   assert.equal(readFileSync(old,'utf8'),previous)
 })

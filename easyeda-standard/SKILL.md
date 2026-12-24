@@ -1,9 +1,11 @@
 ---
 name: easyeda-standard
-description: 在嘉立创 EDA 标准版、立创 EDA、LCEDA 或 EasyEDA Standard 建工程、查件、绘制或修改原理图、复用旧图、导出、验收和比较版本接线时使用。适用于纯数字 TTL、模拟与数模混合原理图，不用于专业版或 PCB 布局。
+description: 在嘉立创 EDA 标准版、立创 EDA、LCEDA 或 EasyEDA Standard 建工程、查件、绘制原理图、复用旧图、比较接线、从原理图更新 PCB、双层板布局布线、制作引脚丝印或执行 DRC 验收时使用。适用于数字、模拟及混合原理图和已转换的标准版 PCB。专业版不适用。
 ---
 
 # 嘉立创 EDA 标准版
+
+**PCB 任务先读[布局、布线、丝印与验收](references/pcb.md)。** 用配套 MCP 0.4.0 或兼容新版。用可见的活动板 ID 核实连接归属，先读转换结果和参考板的物理脚，再在内存中预览。保留原理图转换来的封装、默认值和网络。不要用导入源码窗口代替 MCP。以下原理图排版规则不决定 PCB 器件朝向。
 
 **使用快捷键前查[标准版快捷键表](references/shortcuts.md)**，按“所有”和当前文档类型匹配。需要逐项查询时读 [shortcuts.json](references/shortcuts.json)。用户已打开“快捷键设置”时直接以窗口里的绑定为准，不联网查键位，不点恢复默认或保存修改。
 

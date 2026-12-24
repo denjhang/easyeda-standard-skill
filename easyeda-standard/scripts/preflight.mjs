@@ -1,5 +1,6 @@
 // Metadata by default. --bind-page additionally verifies a locally observed
-// schematic UUID. Never use this shared bridge to create or search projects.
+// schematic UUID. --bind-pcb verifies the currently visible PCB tab ID.
+// Never use this shared bridge to create or search projects.
 // Cooperative ownership only. The editor protocol does not attest a Codex thread.
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, realpathSync, unlinkSync} from 'node:fs'
@@ -45,7 +46,7 @@ async function main() {
     if (!entry) throw Error('Unknown tool: ' + tool)
     return print(entry.inputSchema)
   }
-  if (option && !['--reserve','--bind','--check','--bind-page','--release'].includes(option)) throw Error('Unknown option')
+  if (option && !['--reserve','--bind','--check','--bind-page','--bind-pcb','--release'].includes(option)) throw Error('Unknown option')
   const status = await statusOnly()
   if (!Number.isSafeInteger(status.pid) || !(status.connectedAt == null || Number.isSafeInteger(status.connectedAt))) throw Error('Invalid service identity')
   const live = status.editor === 'connected' && !!status.connectedAt
@@ -78,18 +79,22 @@ async function main() {
   if (option === '--reserve') {
     throw Error('Reservation retired. Open your own tab directly. Do not retry.')
   }
-  if (option === '--bind' || option === '--bind-page') {
-    if (!live || !/^[0-9a-f]{32}$/i.test(tool||'') || !names.includes('lceda_open_schematic'))
-      throw Error('Provide the persistent UUID visible in your own tab: --bind-page PAGE')
-    const result=await rpc('tools/call',{name:'lceda_open_schematic',arguments:{uuid:tool}})
+  if (option === '--bind' || option === '--bind-page' || option === '--bind-pcb') {
+    const pcb=option==='--bind-pcb'
+    const name=pcb?'lceda_document_state':'lceda_open_schematic'
+    if (!live || !/^[0-9a-f]{32}$/i.test(tool||'') || !names.includes(name))
+      throw Error('Need '+name+' and the persistent page ID observed in this tab')
+    const result=await rpc('tools/call',{name,arguments:pcb?{}:{uuid:tool}})
     const data=!result.isError && JSON.parse(result.content.find(c=>c.type==='text').text)
-    if (!data.opened || data.active!==tool || data.navigationRequired!==false)
+    if (pcb?!(data?.target?.type==='3' && data.target.session &&
+              (data.target.tabId??data.target.uuid)===tool && data.target.id && data.revision):
+            (!data.opened || data.active!==tool || data.navigationRequired!==false))
       throw Error('Active page does not match. Continue only in your own tab.')
     const next=await statusOnly()
     if (next.pid!==status.pid || next.connectedAt!==status.connectedAt || next.editor!=='connected')
       throw Error('Connection changed during verification')
     if (!mine) writeFileSync(lock,JSON.stringify({owner,pid:status.pid,connectedAt:status.connectedAt}),{flag:'wx',mode:0o600})
-    return print({bindingRecorded:true,activePageMatched:true})
+    return print({bindingRecorded:true,activePageMatched:true,...(pcb?{documentType:'3',revision:data.revision}:{})})
   }
   if (!bound) throw Error('Unbound or changed connection. Do not operate the editor.')
   print({sameConnection:true})
