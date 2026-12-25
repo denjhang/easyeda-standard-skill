@@ -1,8 +1,8 @@
 # EasyEDA Standard Skill
 
-技能 v1.5.0 支持在嘉立创 EDA 标准版中建工程、分页画原理图、核对导出文件，以及在已转换的双层 PCB 上布局、走线和标注丝印。配套中文版标准版 6.5.61 和 [EasyEDA Standard MCP 0.4.0](https://github.com/denjhang/easyeda-standard-mcp/releases/tag/v0.4.0)。额外的服务端功能按实际工具清单启用。
+技能 v1.6.0 支持在嘉立创 EDA 标准版中建工程、分页画原理图、核对导出文件，以及在已转换的双层 PCB 上布局、走线和标注丝印。配套中文版标准版 6.5.61 和 [EasyEDA Standard MCP 0.4.0](https://github.com/denjhang/easyeda-standard-mcp/releases/tag/v0.4.0)。额外的服务端功能按实际工具清单启用。
 
-新版把标准件选型、用户手调后的回读、旧板复用、飞线比较、元件换面、双卡净空、丝印、无头试布与铺铜检查纳入[PCB 工作流程](easyeda-standard/references/pcb.md)。按要求分阶段交付布局和布线。安装包不含布线引擎。
+新版要求新器件使用同一标准库条目配套的原理图符号、PCB 封装和 3D 模型。布局定稿前和换件后按[3D 装配检查](easyeda-standard/references/pcb.md#3d-装配检查)核对方向、高度、插拔空间和机械干涉。旧板缺模型时按位号列出，保留已有布线，交由用户复核。安装包不含布线引擎。
 
 在仓库根目录运行 `node easyeda-standard/scripts/keys.mjs PCB 铺铜` 或 `node easyeda-standard/scripts/keys.mjs 原理图 Alt+U` 离线查键。省略参数可列出全部 120 条。不需要浏览器和登录。
 
