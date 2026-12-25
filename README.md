@@ -1,6 +1,8 @@
 # EasyEDA Standard Skill
 
-技能 v1.6.0 支持在嘉立创 EDA 标准版中建工程、分页画原理图、核对导出文件，以及在已转换的双层 PCB 上布局、走线和标注丝印。配套中文版标准版 6.5.61 和 [EasyEDA Standard MCP 0.4.0](https://github.com/denjhang/easyeda-standard-mcp/releases/tag/v0.4.0)。额外的服务端功能按实际工具清单启用。
+技能 v1.7.0 覆盖嘉立创 EDA 标准版的原理图、双层 PCB 布局布线、丝印、铺铜、3D 装配复核和硬件交付。配套中文版标准版 6.5.61 和 [EasyEDA Standard MCP 0.5.0](https://github.com/denjhang/easyeda-standard-mcp/releases/tag/v0.5.0)，使用 Bridge 0.4.0。服务端功能按实际工具清单启用。
+
+[PCB 交付清单](easyeda-standard/references/pcb.md#交付与发布清单)列出两类 JSON、原理图合并 PDF、Gerber、交互式 iBOM、BOM CSV 和四张 3D 图。正反两面各拍一张正视和一张约 45° 的斜视。硬件 README 和发布页均展示原理图、PCB 和 3D 图。
 
 新版要求新器件使用同一标准库条目配套的原理图符号、PCB 封装和 3D 模型。布局定稿前和换件后按[3D 装配检查](easyeda-standard/references/pcb.md#3d-装配检查)核对方向、高度、插拔空间和机械干涉。旧板缺模型时按位号列出，保留已有布线，交由用户复核。安装包不含布线引擎。
 
